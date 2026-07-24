@@ -91,7 +91,7 @@ export function AmbientSpeakerVideo({ className }: AmbientSpeakerVideoProps) {
         onClick={togglePlayback}
       >
         <span aria-hidden="true">{isPaused ? "▶" : "Ⅱ"}</span>
-        {isPaused ? "Play field reel" : "Pause field reel"}
+        {isPaused ? "Play field reel" : "Pause"}
       </button>
     </div>
   );

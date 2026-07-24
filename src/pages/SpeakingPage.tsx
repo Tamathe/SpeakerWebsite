@@ -1,11 +1,14 @@
 import { AmbientSpeakerVideo } from "../components/AmbientSpeakerVideo";
 import { EngagementList } from "../components/EngagementList";
+import { ForbesFeature } from "../components/ForbesFeature";
 import { LegislatureVideo } from "../components/LegislatureVideo";
 import {
   engagements,
+  forbesFeatureUrl,
   healthcareInitiatives,
   incubatorSiteUrl,
   siteIdentity,
+  wkytFeatureUrl,
 } from "../siteContent";
 
 export function SpeakingPage() {
@@ -26,13 +29,11 @@ export function SpeakingPage() {
               <AmbientSpeakerVideo className="video-led-hero-reel" />
               <span className="video-led-hero-vignette" aria-hidden="true" />
             </div>
-            <figcaption className="speaking-reel-caption">
-              <span>Selected talks and teaching / 2025–2026</span>
-              <span>Kentucky</span>
-            </figcaption>
           </figure>
         </div>
       </header>
+
+      <ForbesFeature />
 
       <section
         className="featured-talk-section"
@@ -67,12 +68,12 @@ export function SpeakingPage() {
               data-analytics-video-id="nbme-excerpt"
             >
               <source
-                src="/media/speaking/nbme-nice-2026-healthcare-ai-excerpt.mp4"
+                src="/media/speaking/nbme-nice-2026-healthcare-ai-excerpt.mp4?v=nbme-edit-20260722"
                 type="video/mp4"
               />
               <track
                 kind="captions"
-                src="/media/speaking/nbme-nice-2026-healthcare-ai.en.vtt"
+                src="/media/speaking/nbme-nice-2026-healthcare-ai.en.vtt?v=nbme-edit-20260722"
                 srcLang="en"
                 label="English"
                 default
@@ -92,6 +93,57 @@ export function SpeakingPage() {
       </section>
 
       <section
+        className="story-section story-section-wkyt"
+        id="wkyt-cats-ai"
+        aria-labelledby="wkyt-cats-ai-title"
+      >
+        <div className="shell story-grid story-grid-media-first">
+          <div className="story-copy">
+            <span className="story-kicker">Featured on WKYT</span>
+            <h2 id="wkyt-cats-ai-title">AI in everyday clinical work.</h2>
+            <p>
+              At Cats AI in Action, I spoke with WKYT about what AI could change
+              inside the hospital: interpreting trauma ultrasound, documenting
+              visits, and following patient data between appointments.
+            </p>
+            <a
+              className="text-link"
+              href={wkytFeatureUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics-id="wkyt-cats-ai-report"
+            >
+              Read the WKYT report <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="story-player">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/media/speaking/wkyt-cats-ai-in-action-2026-poster.jpg"
+              data-analytics-video-id="wkyt-cats-ai-report"
+            >
+              <source
+                src="/media/speaking/wkyt-cats-ai-in-action-2026.mp4"
+                type="video/mp4"
+              />
+              <track
+                kind="captions"
+                src="/media/speaking/wkyt-cats-ai-in-action-2026.en.vtt"
+                srcLang="en"
+                label="English"
+                default
+              />
+              Your browser does not support embedded video. You can read the
+              WKYT report using the link beside this player.
+            </video>
+            <p>WKYT · Cats AI in Action · February 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <section
         className="story-section story-section-tek100"
         id="tek100"
         aria-labelledby="tek100-title"
@@ -105,6 +157,15 @@ export function SpeakingPage() {
               output, compare it with trusted sources, and decide when it
               belongs in the work.
             </p>
+            <a
+              className="text-link"
+              href={forbesFeatureUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-analytics-id="forbes-feature-tek100"
+            >
+              Read the Forbes feature <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <div className="story-player">
             <video
@@ -198,10 +259,11 @@ export function SpeakingPage() {
               Artificial Intelligence at the University of Kentucky
             </h2>
             <p>
-              Hubert Ballard, MD, and I briefed the Artificial Intelligence Task
-              Force on AI work across the university and UK HealthCare,
-              including what Kentucky would need to connect data, technical
-              capacity, outreach, and care.
+              Briefing for the Kentucky Legislature Artificial Intelligence
+              Task Force on AI work across the university, UK HealthCare, and
+              the promises of interoperable data intelligence and what Kentucky
+              would need to connect data, technical capacity, outreach, and
+              care.
             </p>
             <dl className="legislature-details">
               <div>

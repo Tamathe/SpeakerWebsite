@@ -55,6 +55,12 @@ export const siteIdentity = {
 
 export const incubatorSiteUrl = "https://aiincubator-uky.vercel.app";
 
+export const forbesFeatureUrl =
+  "https://www.forbes.com/sites/rayravaglia/2026/07/19/you-cant-outsource-understandinghow-two-universities-are-teaching-ai/";
+
+export const wkytFeatureUrl =
+  "https://www.wkyt.com/2026/02/27/uk-partners-with-microsoft-first-ai-conference-campus/";
+
 export const credentials = [
   {
     label: "Clinical practice",
