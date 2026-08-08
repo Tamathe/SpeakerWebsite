@@ -1,0 +1,7 @@
+Machine-draft transcript — not approved for publication
+
+When you look at the state of Kentucky, depending on where you live—depending on your ZIP code—there might be a ten-year difference in your life expectancy.
+
+We have a state-university partnership between UK and the Cabinet for Health and Family Services, and ten years of data to identify patients who are due for cancer screening but have not received it yet.
+
+We are going to create geospatial modeling so the Cabinet can intervene and try to close some of those screening gaps.

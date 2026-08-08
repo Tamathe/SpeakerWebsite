@@ -1,0 +1,17 @@
+{
+  "name": "Tama Thé — Making AI useful in healthcare",
+  "short_name": "Tama Thé",
+  "description": "Clinical AI projects, talks, and field notes from Tama Thé, MD.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050607",
+  "theme_color": "#050607",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

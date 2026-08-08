@@ -1,7 +1,16 @@
 .superpowers/
 node_modules/
 dist/
+dist-review/
+dist-public-preview/
+.public-sim/
+.public-build/
+.prerender*/
+.generated/
+.media-review/
+.media-staging/
+playwright-report/
+test-results/
 .env
 .env.*
 !.env.example
-

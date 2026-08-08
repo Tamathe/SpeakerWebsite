@@ -1,6 +1,6 @@
 # Curated media index
 
-Updated: 2026-07-10
+Updated: 2026-08-08
 
 This index covers the Sony camera folder supplied for the speaker-site and AI Incubator-site work. It is a curation layer, not a copy of the source media.
 
@@ -84,3 +84,22 @@ The editorial center should be the work: Kentucky problems, real projects, visib
 - Confirm project names and attribution before publishing a project card.
 - Treat machine transcripts as edit guides, then verify captions against the final audio by ear.
 - Keep the May files visual-only until the separate audio is synced and reviewed.
+
+## Site media pipeline
+
+`media-derivatives.json` records reproducible edit decisions without storing source paths.
+`media-clearances.json` records rights and likeness approval independently. Video, poster,
+caption, and transcript approvals are bound to the SHA-256 hashes of the exact reviewed
+files. A rendered file is not evidence of permission.
+
+- `npm run check:media` validates the local-review recipe and reports clearance warnings.
+- `npm run check:media-security` proves representative traversal and malformed-approval
+  mutations are rejected.
+- `npm run check:media:publish` is a hard release gate. It requires approved rights, likeness, captions, editorial review, and valid outputs.
+- `powershell -File scripts/render-site-media.ps1 -SourceRoot <source-folder>` renders ignored review copies after the source drive is connected.
+- Publication mode is intentionally unavailable until the clearance manifest is approved. `C0050` and `C0051` are excluded from every site recipe.
+
+Publication also requires `docs/media/render-receipt.json`. The receipt must describe a
+publish-mode render from the current derivative manifest, match every cleared source hash,
+and match every declared output byte-for-byte. Caption and transcript paths are confined to
+`docs/media/transcripts/`; public media cannot contain symlinks or undeclared files.

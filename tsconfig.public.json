@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "#site-content": ["./.generated/content.public.ts"]
+    }
+  },
+  "include": ["vite.config.ts", "src", ".generated/content.public.ts"]
+}
