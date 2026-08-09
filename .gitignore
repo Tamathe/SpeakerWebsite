@@ -1,7 +1,18 @@
 .superpowers/
+.venv-transcription/
+__pycache__/
+/Media/
 node_modules/
 dist/
+.wrangler/
+.dev.vars*
 .env
 .env.*
 !.env.example
+outputs/analytics/
+
+# Local source downloads and disposable review/transcription work
+downloads/
+tmp/
+vlc-help.txt
 

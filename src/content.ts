@@ -1,162 +1,319 @@
-import type { SiteContent } from "./types";
+import type {
+  BriefingPreset,
+  CredentialItem,
+  FieldNote,
+  SignalNode,
+  SystemLayer,
+  TalkItem,
+} from "./types";
 
-export const siteContent: SiteContent = {
-  hero: {
-    title: "Making AI useful in healthcare.",
-    summary:
-      "Clinical AI projects, talks, and notes on screening, education, assessment, and implementation across Kentucky.",
-    primaryAction: {
-      label: "Projects",
-      href: "#work",
-    },
-    secondaryAction: {
-      label: "Notes",
-      href: "#thinking",
-    },
-    proofPoints: [
-      "State cancer screening work",
-      "Diabetic retinopathy projects",
-      "UK AI literacy curriculum",
-      "Completed NBME AI Research Fellowship",
+export const signalNodes: SignalNode[] = [
+  {
+    id: "screening",
+    index: "01",
+    title: "Cancer screening",
+    shortTitle: "Screening",
+    color: "chartreuse",
+    position: { x: 18, y: 22 },
+    thesis: "Screening is not the endpoint.",
+    problem:
+      "Kentucky has people who are overdue for cancer screening, but the information needed to find and reach them is spread across different parts of the healthcare system.",
+    aiRole:
+      "AI can help identify people who may be overdue, tailor outreach, and direct them to a specific next step.",
+    humanGuardrail:
+      "Someone still has to answer questions, help with scheduling, and make sure the referral is completed.",
+    evidence:
+      "I am helping develop KY-AHEAD, a University of Kentucky collaboration with Kentucky CHFS focused on cancer-screening gaps.",
+    sourceLabel: "AHEAD",
+    keywords: [
+      "cancer",
+      "screening",
+      "prevention",
+      "public health",
+      "outreach",
+      "chfs",
+      "population",
+      "kentucky",
     ],
   },
-  featuredMedia: {
-    label: "Kentucky healthcare",
-    title: "Dreams of Data: The Promise of AI for Kentucky Healthcare.",
+  {
+    id: "retina",
+    index: "02",
+    title: "Diabetic retinopathy",
+    shortTitle: "Retinopathy",
+    color: "cyan",
+    position: { x: 77, y: 18 },
+    thesis: "Finding disease early only matters if the patient gets care.",
+    problem:
+      "Many people with diabetes do not get regular eye screening, especially when an eye clinic is far away.",
+    aiRole:
+      "AI-assisted cameras can move screening into primary care and flag patients who need follow-up.",
+    humanGuardrail:
+      "The difficult part is the connection question: who receives the referral, what can be handled locally, and who helps the patient get there?",
+    evidence:
+      "I am working with UK and rural-health partners on screening sites, referral pathways, and patient navigation across Kentucky.",
+    sourceLabel: "Kentucky diabetic-retinopathy work",
+    keywords: [
+      "diabetes",
+      "retina",
+      "retinopathy",
+      "vision",
+      "screening",
+      "primary care",
+      "follow-up",
+      "detection",
+    ],
+  },
+  {
+    id: "infrastructure",
+    index: "03",
+    title: "Rural access across Kentucky",
+    shortTitle: "Rural access",
+    color: "orange",
+    position: { x: 83, y: 71 },
+    thesis: "Kentucky is not a clean diagram.",
+    problem:
+      "Distance, staffing, broadband, transportation, and fragmented records all change what is possible from one community to the next.",
+    aiRole:
+      "AI may help connect information across the state and make communication easier to understand and act on.",
+    humanGuardrail:
+      "The project has to be designed around local clinics and communities. They cannot be an afterthought.",
+    evidence:
+      "My Kentucky work includes cancer screening, diabetic retinopathy, rural health, and the state infrastructure needed to connect patients with care.",
+    sourceLabel: "Dreams of Data",
+    sourceHref: "https://www.kentuckyrec.com/2025-annual-conference/",
+    keywords: [
+      "rural",
+      "access",
+      "kentucky",
+      "statewide",
+      "infrastructure",
+      "public sector",
+      "equity",
+      "health system",
+    ],
+  },
+  {
+    id: "literacy",
+    index: "04",
+    title: "AI literacy",
+    shortTitle: "Literacy",
+    color: "chartreuse",
+    position: { x: 51, y: 48 },
+    thesis: "People need practice, not another AI webinar.",
+    problem:
+      "Clinicians, educators, staff, and students already have access to AI. Most have had very little chance to learn what good use actually looks like.",
+    aiRole:
+      "AI can be the thing people practice with: testing outputs, comparing approaches, finding limits, and deciding when not to use it.",
+    humanGuardrail:
+      "The point is better judgment, not memorizing a list of tools or pretending the risks have been solved.",
+    evidence:
+      "I co-created the University of Kentucky's AI literacy curriculum and founded the UK AI Incubator.",
+    sourceLabel: "UK AI literacy and AI Incubator",
+    keywords: [
+      "education",
+      "curriculum",
+      "literacy",
+      "faculty",
+      "student",
+      "training",
+      "workshop",
+      "university",
+      "incubator",
+    ],
+  },
+  {
+    id: "reasoning",
+    index: "05",
+    title: "Clinical reasoning and assessment",
+    shortTitle: "Reasoning",
+    color: "cyan",
+    position: { x: 20, y: 76 },
+    thesis: "A fluent answer is not the same as good reasoning.",
+    problem:
+      "Large language models can sound certain and polished even when the reasoning underneath the answer is incomplete or wrong.",
+    aiRole:
+      "I am studying how AI can support teaching and assessment of diagnostic reasoning without becoming the answer key.",
+    humanGuardrail:
+      "We still need to see the reasoning, test it against evidence, and be honest about uncertainty.",
+    evidence:
+      "This work builds on my clinical-reasoning research and the NBME AI Research Fellowship I completed in June 2026.",
+    sourceLabel: "Clinical reasoning and NBME fellowship",
+    keywords: [
+      "clinical",
+      "reasoning",
+      "assessment",
+      "diagnosis",
+      "evaluation",
+      "medical education",
+      "nbme",
+      "research",
+    ],
+  },
+];
+
+export const briefingPresets: BriefingPreset[] = [
+  {
+    label: "Health-system leader",
+    prompt: "How do we get an AI project out of the pilot stage?",
+  },
+  {
+    label: "Conference organizer",
+    prompt: "What could you talk about that is practical, not hype?",
+  },
+  {
+    label: "Educator",
+    prompt: "How should we teach clinicians to use AI?",
+  },
+  {
+    label: "Kentucky partner",
+    prompt: "How could AI help with prevention across Kentucky?",
+  },
+];
+
+export const systemLayers: SystemLayer[] = [
+  {
+    id: "model",
+    index: "01",
+    label: "Model",
+    title: "Does it work well enough for this job?",
+    description:
+      "A benchmark is useful, but it does not tell us whether the model will help in this clinic, with these patients, doing this job.",
+    failure: "A model that performs well in a paper and has nowhere sensible to go in the clinic.",
+    question: "What exactly are we asking the model to do?",
+  },
+  {
+    id: "workflow",
+    index: "02",
+    label: "Workflow",
+    title: "Who has to do something when it fires?",
+    description:
+      "The tool has to fit the time, staff, handoffs, and incentives that already shape the work.",
+    failure: "A new dashboard that quietly becomes one more inbox nobody has time to check.",
+    question: "Whose day changes when this result appears?",
+  },
+  {
+    id: "trust",
+    index: "03",
+    label: "Trust",
+    title: "Will anyone understand or believe the result?",
+    description:
+      "Patients and clinicians need an explanation they can understand, including what the system does not know.",
+    failure: "Technically correct outreach that nobody trusts or acts on.",
+    question: "Would this make sense to the person receiving it?",
+  },
+  {
+    id: "ownership",
+    index: "04",
+    label: "Ownership",
+    title: "Who owns the next step?",
+    description:
+      "A result needs a clear path to scheduling, referral, treatment, or follow-up.",
+    failure: "The algorithm finds the problem, but nobody is responsible for what happens next.",
+    question: "When the model is right, who is responsible for acting on it?",
+  },
+  {
+    id: "learning",
+    index: "05",
+    label: "Follow-up",
+    title: "How will we know when it stops working?",
+    description:
+      "We need to watch for drift, missed cases, extra work, and differences in who benefits over time.",
+    failure: "A promising pilot becomes permanent before anyone decides how it will be monitored.",
+    question: "What would make us change this project—or stop it?",
+  },
+];
+
+export const talks: TalkItem[] = [
+  {
+    id: "dreams-of-data",
+    title: "Dreams of Data: The Promise of AI for Kentucky Healthcare",
+    audience: "Kentucky REC Annual Conference",
     summary:
-      "A talk on moving from AI excitement to data-driven, practical precision medicine across the Commonwealth.",
-    status: "Featured talk",
+      "What Kentucky can do with better data, better connections, and a practical approach to AI in healthcare.",
     href: "https://www.kentuckyrec.com/2025-annual-conference/",
-    actionLabel: "View event",
-    imageSrc: "/images/dark-academic-stage.png",
-    imageAlt:
-      "Dark academic auditorium stage with a lectern and blue AI-inspired screen light.",
+    keywords: ["kentucky", "health system", "rural", "screening"],
   },
-  profile: {
-    title: "Physician, educator, AI implementer.",
+  {
+    id: "precision-medicine",
+    title: "Precision Medicine 2.0: Logistical Precision with AI",
+    audience: "Markey Cancer Center",
     summary:
-      "Tama Th\u00e9 is a pediatric emergency physician who completed an AI Research Fellowship with the National Board of Medical Examiners in June 2026. His work sits where clinical care, medical education, assessment, and public-health implementation meet.",
-    details: [
-      "Co-created the University of Kentucky's institutional AI literacy and skills curriculum.",
-      "Founded and directs the AI Incubator at the University of Kentucky.",
-      "Leads healthcare AI work in the University of Kentucky-Microsoft strategic collaboration.",
-      "Principal investigator for a state-funded cancer screening gap project with Kentucky CHFS.",
-    ],
+      "Why precision medicine depends as much on logistics, access, and follow-through as it does on the science.",
+    href: "https://cme.cecentral.com/node/3673/bio/11990/view",
+    keywords: ["cancer", "implementation", "precision", "healthcare"],
   },
-  currentWork: [
-    {
-      title: "AHEAD: closing Kentucky's cancer screening gap",
-      summary:
-        "A state-funded CHFS partnership using AI and linked public-health data to identify people overdue for high-impact prevention and connect them with tailored outreach.",
-    },
-    {
-      title: "Diabetic retinopathy projects",
-      summary:
-        "AI-supported screening and follow-up work aimed at earlier detection, clearer handoffs, and practical patient navigation.",
-    },
-    {
-      title: "Clinical reasoning AI",
-      summary:
-        "Grant-supported work exploring generative AI as a reference for diagnostic reasoning and decision-making in complex patient care.",
-    },
-    {
-      title: "AI literacy at scale",
-      summary:
-        "University-wide curriculum and faculty development that help clinicians, educators, staff, and students use AI with better judgment.",
-    },
-  ],
-  talks: [
-    {
-      title: "Dreams of Data: The Promise of AI for Kentucky Healthcare",
-      audience: "Kentucky REC Annual Conference",
-      summary:
-        "Data-driven precision medicine, screening, and practical implementation across Kentucky healthcare.",
-      href: "https://www.kentuckyrec.com/2025-annual-conference/",
-    },
-    {
-      title: "Precision Medicine 2.0: Logistical Precision with AI",
-      audience: "Markey Cancer Center",
-      summary:
-        "A healthcare implementation talk on making precision medicine more operational, reachable, and useful.",
-      href: "https://cme.cecentral.com/node/3673/bio/11990/view",
-    },
-    {
-      title: "The Dawn of AI in Medical Education",
-      audience: "SAEM webinar",
-      summary:
-        "A technical session on large language models, clinical reasoning assessment, and the future of medical education.",
-      href: "https://www.saem.org/detail-pages/media/the-dawn-of-ai-in-medical-education",
-    },
-    {
-      title: "Personalizing Learning with AI",
-      audience: "Cassyni",
-      summary:
-        "AI as an invisible layer over professional life, learning, and the systems clinicians work inside.",
-      href: "https://cassyni.com/events/HVY1tsKLvcDMQrSyQAqNds",
-      note: "Starts at 29:00",
-    },
-    {
-      title: "AI for Assessment and Evaluation in Medical Education",
-      audience: "Cassyni",
-      summary:
-        "Why educators need to build, test, and understand AI-powered tools for assessment and feedback.",
-      href: "https://cassyni.com/events/R2RUrHw6cqfDzUzGihxfkq",
-      note: "Starts at 19:00",
-    },
-    {
-      title: "Blueprint for Care",
-      audience: "Louisville AI Week",
-      summary:
-        "How the University of Kentucky is moving healthcare AI from concepts to enterprise-scale experiences.",
-    },
-  ],
-  recentThinking: [
-    {
-      type: "Field note",
-      title: "What cancer screening asks of AI",
-      summary:
-        "Useful AI has to connect risk, outreach, patient understanding, scheduling, and the next accountable step.",
-    },
-    {
-      type: "Project note",
-      title: "The quiet work of healthcare AI",
-      summary:
-        "The hard part is not the model demo. It is the handoff, the explanation, the accountability, and the follow-through.",
-    },
-    {
-      type: "Essay",
-      title: "AI literacy is clinical infrastructure",
-      summary:
-        "Clinicians and educators need better ways to decide when a tool is useful, risky, or beside the point.",
-    },
-  ],
-  credentials: [
-    {
-      label: "Clinical practice",
-      detail:
-        "Pediatric emergency physician with frontline academic medicine experience.",
-    },
-    {
-      label: "State-funded work",
-      detail:
-        "Principal investigator for AHEAD, an AI and public-health data project focused on cancer screening gaps in Kentucky.",
-    },
-    {
-      label: "National fellowship",
-      detail:
-        "Completed an AI Research Fellowship with the National Board of Medical Examiners in June 2026.",
-    },
-    {
-      label: "Institutional AI",
-      detail:
-        "Co-created UK AI literacy training, founded the UK AI Incubator, and leads healthcare AI collaboration work.",
-    },
-  ],
-  invite: {
-    title: "For invitations and collaborations",
+  {
+    id: "dawn-of-ai",
+    title: "The Dawn of AI in Medical Education",
+    audience: "SAEM webinar",
     summary:
-      "For healthcare AI projects, lectures, workshops, faculty retreats, panels, public-sector collaborations, and implementation conversations.",
-    email: "mailto:tsthe2@uky.edu?subject=Speaking%20Invitation",
-    materials: ["Short bio", "Selected topics", "Media links", "AV notes"],
+      "What large language models mean for clinical reasoning, assessment, and the way we train physicians.",
+    href:
+      "https://www.saem.org/detail-pages/media/the-dawn-of-ai-in-medical-education",
+    keywords: ["education", "reasoning", "assessment", "llm"],
   },
-};
+  {
+    id: "personalizing-learning",
+    title: "Personalizing Learning with AI",
+    audience: "Cassyni",
+    summary:
+      "How AI is changing learning at work, including the parts we may not notice happening.",
+    href: "https://cassyni.com/events/HVY1tsKLvcDMQrSyQAqNds",
+    note: "Starts at 29:00",
+    keywords: ["education", "learning", "clinical", "faculty"],
+  },
+  {
+    id: "assessment",
+    title: "AI for Assessment and Evaluation in Medical Education",
+    audience: "Cassyni",
+    summary:
+      "What educators need to understand before using AI for assessment and feedback.",
+    href: "https://cassyni.com/events/R2RUrHw6cqfDzUzGihxfkq",
+    note: "Starts at 19:00",
+    keywords: ["assessment", "evaluation", "education", "faculty"],
+  },
+];
+
+export const fieldNotes: FieldNote[] = [
+  {
+    type: "Field note / 01",
+    title: "Screening creates a connection problem.",
+    summary:
+      "If we identify more people with cancer or diabetic retinopathy, we also need a realistic way to get them into care.",
+  },
+  {
+    type: "Field note / 02",
+    title: "AI literacy is not knowing every tool.",
+    summary:
+      "It is knowing how to test the output, recognize the limits, and decide whether AI belongs in the task at all.",
+  },
+  {
+    type: "Field note / 03",
+    title: "The goal is better care, not less human contact.",
+    summary:
+      "If AI gives clinicians more time and helps patients get the right care, it is doing something useful. If it adds noise, it is not.",
+  },
+];
+
+export const credentials: CredentialItem[] = [
+  {
+    label: "Clinical practice",
+    detail: "Pediatric emergency physician",
+  },
+  {
+    label: "Public health",
+    detail: "KY-AHEAD collaboration with Kentucky CHFS",
+  },
+  {
+    label: "Research",
+    detail: "Completed NBME AI Research Fellowship · June 2026",
+  },
+  {
+    label: "Institutional AI",
+    detail: "UK AI curriculum · AI Incubator · UK–Microsoft collaboration",
+  },
+];
+
+export const contactEmail =
+  "mailto:Tama.the@uky.edu?subject=Healthcare%20AI%20conversation";
