@@ -1715,10 +1715,6 @@ a {
   padding: 126px 0;
 }
 
-.story-section-wkyt {
-  border-top: 1px solid var(--line);
-}
-
 .story-section-incubator {
   border-top: 1px solid var(--line);
   background: var(--black-0);

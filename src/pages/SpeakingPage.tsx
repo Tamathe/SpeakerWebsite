@@ -8,7 +8,6 @@ import {
   healthcareInitiatives,
   incubatorSiteUrl,
   siteIdentity,
-  wkytFeatureUrl,
 } from "../siteContent";
 
 export function SpeakingPage() {
@@ -88,57 +87,6 @@ export function SpeakingPage() {
                 </em>
               </strong>
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="story-section story-section-wkyt"
-        id="wkyt-cats-ai"
-        aria-labelledby="wkyt-cats-ai-title"
-      >
-        <div className="shell story-grid story-grid-media-first">
-          <div className="story-copy">
-            <span className="story-kicker">Featured on WKYT</span>
-            <h2 id="wkyt-cats-ai-title">AI in everyday clinical work.</h2>
-            <p>
-              At Cats AI in Action, I spoke with WKYT about what AI could change
-              inside the hospital: interpreting trauma ultrasound, documenting
-              visits, and following patient data between appointments.
-            </p>
-            <a
-              className="text-link"
-              href={wkytFeatureUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-analytics-id="wkyt-cats-ai-report"
-            >
-              Read the WKYT report <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div className="story-player">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster="/media/speaking/wkyt-cats-ai-in-action-2026-poster.jpg"
-              data-analytics-video-id="wkyt-cats-ai-report"
-            >
-              <source
-                src="/media/speaking/wkyt-cats-ai-in-action-2026.mp4"
-                type="video/mp4"
-              />
-              <track
-                kind="captions"
-                src="/media/speaking/wkyt-cats-ai-in-action-2026.en.vtt"
-                srcLang="en"
-                label="English"
-                default
-              />
-              Your browser does not support embedded video. You can read the
-              WKYT report using the link beside this player.
-            </video>
-            <p>WKYT · Cats AI in Action · February 2026</p>
           </div>
         </div>
       </section>
