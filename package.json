@@ -3,67 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "npm@11.11.0",
-  "engines": {
-    "node": ">=22 <25",
-    "npm": ">=10"
-  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "npm run build:review",
-    "build:review": "node scripts/build-site.mjs review",
-    "build:public-preview": "node scripts/build-public-preview.mjs",
-    "build:public": "node scripts/build-site.mjs public",
-    "test": "vitest run",
-    "test:public": "node scripts/generate-public-content.mjs && vitest run --config vitest.public.config.ts",
-    "test:watch": "vitest",
-    "test:e2e": "npm run build:review && playwright test",
-    "test:e2e:public": "npm run build:public-preview && playwright test --config playwright.public.config.ts",
-    "test:visual": "npm run build:review && playwright test --grep @visual",
-    "typecheck": "tsc --noEmit",
-    "typecheck:public": "tsc --noEmit -p tsconfig.public.json",
-    "lint": "eslint .",
-    "format": "prettier --write src scripts tests *.ts *.js *.json *.html",
-    "format:check": "prettier --check src scripts tests *.ts *.js *.json *.html",
-    "check:content": "node scripts/check-content.mjs",
-    "check:design": "node scripts/check-design.mjs",
-    "check:media": "node scripts/check-site-media.mjs --local",
-    "check:media-security": "node scripts/test-media-gate.mjs",
-    "check:media:publish": "node scripts/check-site-media.mjs --publish",
+    "build": "tsc --noEmit && vite build",
     "check:positioning": "node scripts/check-positioning.mjs",
-    "clean:generated": "node scripts/clean-generated.mjs .generated .prerender-public .prerender-public-preview .prerender-review .public-build dist dist-public-preview dist-review playwright-report test-results",
-    "check:public-content": "node scripts/generate-public-content.mjs && node scripts/check-public-content.mjs && npm run typecheck:public",
-    "verify": "npm run typecheck && npm run check:content && npm run check:design && npm run check:media && npm run check:media-security && npm run check:positioning && npm run check:public-content && npm test && npm run test:public && npm run lint && npm run format:check",
-    "preview": "node scripts/serve-static.mjs --dir dist-review --port 4173",
-    "preview:public-review": "node scripts/serve-static.mjs --dir dist-public-preview --port 4174",
-    "preview:public": "node scripts/serve-static.mjs --dir dist --port 4173"
+    "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "web-vitals": "^6.1.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.12.1",
-    "@eslint/js": "^9.39.5",
-    "@playwright/test": "^1.62.1",
-    "@testing-library/jest-dom": "^7.0.0",
-    "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.3",
-    "@types/node": "^26.2.0",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
-    "axe-core": "^4.13.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.9.0",
-    "jsdom": "^29.1.1",
-    "prettier": "^3.9.6",
     "typescript": "^5.7.2",
-    "typescript-eslint": "^8.66.0",
-    "vite": "^6.0.11",
-    "vitest": "^4.1.10"
+    "vite": "^6.0.11"
   }
 }

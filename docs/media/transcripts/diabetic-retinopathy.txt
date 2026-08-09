@@ -1,5 +1,0 @@
-Machine-draft transcript — not approved for publication
-
-Now you can explain that to diabetic retinopathy.
-
-We are working on getting these cameras into primary-care physicians’ offices because there are already deep-learning models that are very good at detecting the microvascular changes that come with diabetic retinopathy.

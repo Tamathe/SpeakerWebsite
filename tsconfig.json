@@ -5,10 +5,6 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "baseUrl": ".",
-    "paths": {
-      "#site-content": ["./src/content.review.ts"]
-    },
     "skipLibCheck": true,
     "isolatedModules": true,
     "moduleDetection": "force",
