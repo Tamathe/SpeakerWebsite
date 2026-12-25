@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kentucky health data streams</title>
+<meta name="claude:search" content="Interactive sketch of the streams of health data in Kentucky and what each one can and can't be used for. Choose a question and see which streams hold the answer and whether it gets through today. Also has a county map of who sends records to the state health information exchange, and a table of seven data sources with their rules. Black page, cobalt map, white type.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--sf:#0e1118;--ln:#263149;--ink:#fff;--mut:#a9b4c9;--co:#1857E5;--hi:#377BFF;--pale:#91BAFF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+section,header,footer{max-width:1280px;margin:0 auto;padding:0 max(16px,3vw)}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(2rem,3.9vw,3.1rem);max-width:32ch}
+h2{font-size:clamp(1.7rem,3.4vw,2.7rem);max-width:24ch}
+a{color:var(--pale);text-underline-offset:3px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pale);outline-offset:2px}
+header{padding-top:clamp(20px,3vw,40px);display:grid;gap:12px}
+.sub{color:#dfe6f5;font-size:18px;max-width:80ch}
+.mut{color:var(--mut);font-size:14px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ln);border-radius:24px;padding:3px}
+.seg button{border:0;background:none;color:var(--mut);padding:0 16px;min-height:44px;border-radius:22px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:#fff;color:#000}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.62fr) minmax(0,1fr);column-gap:clamp(56px,9vw,124px);align-items:center;margin-top:20px}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#map,#cmap{display:block;width:100%;height:auto;overflow:visible}
+#map path{fill:#0b1020;stroke:#23376b;stroke-width:.7}
+#map .o,#cmap .o{fill:none;stroke:var(--hi);stroke-width:1.4;pointer-events:none}
+#map circle{fill:#fff}
+.src,.use{display:grid;gap:8px;list-style:none;position:relative}
+.src button,.use button{width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:9px 12px;min-height:46px;cursor:pointer;line-height:1.25;font-size:15px;transition:opacity .2s,background .2s}
+.src li:first-child button{background:var(--co);border-color:var(--co);padding:18px 14px;font-size:18px;font-weight:600}
+.src .off{opacity:.5}
+.use button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.use button:hover,.src button:hover{border-color:var(--pale)}
+.use [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.st{font-size:13px;font-weight:500;color:var(--mut);white-space:nowrap}
+.use [aria-pressed=true] .st{color:#333}
+.st.yes{color:#fff}
+.colh{font-size:14px;color:var(--mut);margin-bottom:8px}
+.ans{margin-top:22px;border-top:1px solid var(--ln);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:16px 36px}
+.ans h2{font-size:clamp(1.5rem,2.6vw,2.1rem)}
+.ans h3{font-size:16px;letter-spacing:-.01em;margin-bottom:6px;color:var(--pale)}
+.ver{display:inline-block;margin-top:12px;font-weight:600;padding:4px 12px;border-radius:20px;border:1.5px solid #fff}
+.ver.yes{background:#fff;color:#000}.ver.ask{border-style:dashed}.ver.no{border-color:#5b6780;color:#dfe6f5}
+.band{padding-top:clamp(60px,8vw,110px)}
+.two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px;margin-top:22px;align-items:start}
+#cmap path[data-i]{stroke:#070707;stroke-width:.8;cursor:pointer}
+#cmap path[data-i]:hover,#cmap .sel{stroke:#fff;stroke-width:2}
+.big{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+select{background:var(--sf);border:1px solid var(--ln);border-radius:10px;min-height:46px;padding:0 12px;font-size:16px;width:100%}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.rd{display:grid;gap:14px}
+.rd dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}.rd dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.key{display:flex;gap:10px;align-items:center;margin-top:10px}.key i{width:140px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0e1834,#1857E5 60%,#91BAFF)}
+table{border-collapse:collapse;width:100%;margin-top:24px;font-size:15px;line-height:1.42}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:14px;padding:0 18px 8px 0}
+td{vertical-align:top;border-top:1px solid var(--ln);padding:14px 18px 14px 0;color:#dfe6f5}
+td:first-child{font-weight:600;color:#fff;width:17%}
+footer{padding-top:70px;padding-bottom:50px;color:var(--mut);font-size:14px}
+footer li{margin:0 0 6px 18px}footer h2{font-size:1.3rem;color:#fff;margin-bottom:12px}
+@media(max-width:900px){.two,.ans{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:minmax(0,1fr);row-gap:26px}.src{grid-template-columns:repeat(2,minmax(0,1fr))}.src li:first-child{grid-column:1/-1;text-align:center}.src li:first-child button{text-align:center}
+table,tbody,tr,td{display:block}thead{display:none}tr{border-top:1px solid var(--ln);padding:16px 0}td{border:0;padding:3px 0}td:first-child{width:auto;font-size:18px}td:not(:first-child)::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px;margin-top:6px}}
+@media(max-width:900px){.use .ans{border:0;margin:0;padding:14px 4px 18px}.use .ans h2{display:none}.use .ver{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kentucky’s health records already connect. The biggest questions still can’t get through.</h1>
+  <p class="sub">Every acute care hospital in the state sends data to the Kentucky Health Information Exchange (KHIE). Choose a question to see which streams hold the answer, and whether it gets through.</p>
+  <div><div class="seg" role="group" aria-label="View"><button type="button" id="now" aria-pressed="true">Today</button><button type="button" id="next" aria-pressed="false">If Kentucky builds it</button></div></div>
+  <p class="mut" id="mode" aria-live="polite"></p>
+</header>
+
+<section>
+  <div class="flow" id="flow">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div><p class="mut" style="margin-bottom:10px">Each dot is a county, sized by the places listed as sending data to KHIE.</p><svg id="map" viewBox="0 0 1000 440" role="img" aria-label="Map of Kentucky. A dot in each county is sized by how many places there are listed as sending data to the state exchange. Lines run from every dot to the exchange."></svg>
+    </div>
+    <div><p class="colh">Where the data is</p><ul class="src" id="src"></ul></div>
+    <div><p class="colh">What you could ask</p><ul class="use" id="use"></ul></div>
+  </div>
+  <div class="ans" id="ans" aria-live="polite"></div>
+</section>
+
+<section class="band">
+  <h2>The connections reach almost every county.</h2>
+  <p class="sub" style="margin-top:12px">KHIE publishes a list of the places that send it data. This is that list on a map: 5,422 entries in 119 of 120 counties.</p>
+  <div class="two">
+    <div><svg id="cmap" viewBox="0 0 1000 440" role="group" aria-label="Kentucky counties shaded by number of listed data contributors. Use the county menu to choose one by name."></svg>
+      <div class="key mut"><span>0</span><i></i><span id="kmax"></span></div></div>
+    <div class="rd">
+      <div><label for="kind">Show</label><select id="kind"><option value="-1">Everything listed</option><option value="0">Clinics and other providers</option><option value="1">Mental health providers</option><option value="4">Pharmacies</option></select></div>
+      <div><label for="cty">County</label><select id="cty"></select></div>
+      <div id="rd" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="mut" style="margin-top:16px;max-width:85ch">Read this as entries, not practices. Some places appear more than once: Grayson County’s one hospital is listed as 47 departments. 174 entries are labelled COVID and may only send COVID reports. Nicholas County has no entry, though a clinic with “Carlisle”, its county seat, in the name is listed under Harrison. Being listed means a place sends something, not everything.</p>
+</section>
+
+<section class="band">
+  <h2>Seven streams, each with its own rules.</h2>
+  <table><thead><tr><th>Stream</th><th>What’s in it</th><th>What you can do</th><th>Where it stops</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<footer>
+  <h2>Sources and limits</h2>
+  <ul id="fs"></ul>
+  <p style="margin-top:14px;max-width:85ch">Sketch, December 24, 2026. “Not set up today” means no public document found describes a way to do it. The signed KHIE participation agreement is not posted online, so KHIE should confirm these readings before this goes public. This is not legal advice.</p>
+</footer>
+<script src="streams-data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),SRC=[
+ ['khie','State exchange (KHIE)'],['mcaid','Medicaid claims'],['kcr','Cancer registry'],['kyir','Immunization registry'],['kasper','Controlled prescriptions (KASPER)'],['disch','Hospital stay files'],['priv','Private insurance claims']],
+ST={yes:'Works today',ask:'With approval',no:'Not set up'},VER={yes:'Works today',ask:'Possible with separate approval',no:'Not set up today'},
+USE=[
+{q:'See records from another hospital',s:'yes',d:['khie'],a:'Clinicians can open labs, radiology reports, medications and summaries for the patients they treat.',b:'It works one chart at a time. Patients can opt out, and substance use treatment records need written consent.',c:'Statewide AI could read the whole chart and put what matters in front of the clinician.'},
+{q:'Know when patients are hospitalized',s:'yes',d:['khie'],a:'Practices give KHIE a list of their patients and get alerts for admissions, discharges, readmissions and out-of-range A1c results.',b:'The alerts follow a fixed set of events, and each practice sees only its own patients.',c:'The same alerts could carry anything the shared AI finds, to every practice in the state.'},
+{q:'Report infectious disease to the state',s:'yes',d:['khie'],a:'KHIE already routes lab results, case reports and immunizations to public health.',b:'This runs under public health law, which covers reporting. It doesn’t open the records to other uses.',c:'It proves the pipes can carry a statewide job. The next jobs need their own agreement.'},
+{q:'Count every hospital stay in Kentucky',s:'yes',d:['disch'],a:'The state sells a file of hospital stays and outpatient procedures, with diagnoses, procedures, charges and ZIP codes, back to 2000.',b:'Records can’t be linked to any other source, so you can count stays but not follow what happened next.',c:'Linked data would show what led to each stay and which ones Kentucky could prevent.'},
+{q:'Study cancer across the state',s:'ask',d:['kcr'],a:'The Kentucky Cancer Registry holds more than 400 data elements on every reported case. Researchers can apply for records.',b:'A complete year runs about two years behind, and only the first course of treatment is captured.',c:'Live records beside the registry would show cancer while there’s still time to change the outcome.'},
+{q:'Find everyone on Medicaid overdue for cancer screening',s:'ask',d:['mcaid','kcr','kyir'],a:'The University of Kentucky’s AHEAD project does this. It analyzes Medicaid claims with cancer and immunization registry data under a state university partnership.',b:'It covers Medicaid only. Partners work inside the state’s secure system on data with names and other direct identifiers removed, so outreach is a separate step.',c:'The same search could run for all of Kentucky, whatever insurance people have.'},
+{q:'Find every follow-up scan that never happened',s:'no',d:['khie','mcaid','priv'],a:'The radiology reports are in KHIE, and the claims show who had another scan. A hospital can search its own reports.',b:'KHIE’s public policies don’t describe a statewide search across all hospitals, and private insurance claims have no statewide home.',c:'Read every radiology report in the state, then track each recommended scan until it’s done.'},
+{q:'Track hepatitis C treatment to a cure, statewide',s:'no',d:['khie','mcaid','priv'],a:'The lab results are in KHIE and the filled prescriptions are in claims.',b:'No public program was found that links the two across the whole state. KASPER can’t help, because it covers only controlled drugs.',c:'See who started, who stopped and who is cured, in all 120 counties.'},
+{q:'Run one shared AI across all of it',s:'no',d:['khie','mcaid','kcr','kyir','kasper','disch','priv'],a:'The data exists, and most of it is already collected by the state.',b:'Every stream has its own law, owner and approval. No public document found gives anyone the job of putting them to work together. A 2026 law, HB 676, ordered a study of how Kentucky could.',c:'One set of agreements, one place to test the AI, and one team that sends the findings to the clinicians who can act.'}],
+TB=[
+['State exchange (KHIE)','Admissions, labs, radiology reports, medications and summaries. Images from some health systems. All acute care hospitals send data. Clinics mainly send immunizations, encounters and diagnoses.','Look up patients you treat. Get alerts on your own patients. Report to public health.','KHIE itself may open the data only to run the exchange. It can release data to outsiders under the participation agreement, on written direction from the place that sent it, or by court order.'],
+['Medicaid claims','Diagnoses, procedures and prescriptions billed to Medicaid.','Approved university projects can analyze them inside the state’s secure system.','Shows what was billed, not what the result said. Data can’t leave state systems.'],
+['Cancer registry','Every reported case: stage, pathology, first treatment, death certificates.','Apply for records, or for approval to contact patients. Ethics board review is required beyond summary data.','About two years behind.'],
+['Immunization registry','Vaccines and demographics, kept over a lifetime.','Enrolled providers can look up records. Researchers can apply.','Reporting isn’t required, so it’s incomplete.'],
+['Controlled prescriptions (KASPER)','Every Schedule II to V drug dispensed in Kentucky.','Prescribers and pharmacists check their current patients. Researchers can get county-level data with no identities.','Tightly limited by state law. Nothing about any other medicine.'],
+['Hospital stay files','Every reported inpatient stay and outpatient procedure since 2000.','Buy the yearly file: $500 for nonprofits, $1,500 for others.','Can’t be linked to other data.'],
+['Private insurance claims','Care paid for by private insurers.','Each insurer can use its own.','Kentucky has no statewide database. A 2026 bill to create one, SB 340, never left its first committee.']],
+FS=[['KHIE: about, participants and data types','https://khie.ky.gov/About/Pages/default.aspx'],['KHIE: data contributors by county, read December 24, 2026','https://khie.ky.gov/Participants/Pages/default.aspx'],['KHIE: combined policies, including permitted use and disclosure','https://khie.ky.gov/About/Documents/Combined%20Policy.pdf'],['KHIE: portal features and limits','https://khie.ky.gov/Services/Pages/ePartnerViewer.aspx'],['KHIE: event notifications','https://khie.ky.gov/Services/Pages/Event-Notifications.aspx'],['KHIE: opting out','https://khie.ky.gov/consent-management/Pages/Opt-Out.aspx'],['Medicaid and state university partnerships, September 2026, including AHEAD','https://apps.legislature.ky.gov/CommitteeDocuments/399/45742/09%2023%202026%203.%20Medicaid%20State%20University%20Partnerships.pdf'],['Kentucky Cancer Registry data guide, 2025','https://www.chfs.ky.gov/agencies/dph/Documents/datarg2025KCR.pdf'],['Immunization registry data guide, 2025','https://www.chfs.ky.gov/agencies/dph/Documents/datarg2025KYIR.pdf'],['KASPER data guide, 2025','https://www.chfs.ky.gov/agencies/dph/Documents/datarg2025KASPER.pdf'],['Hospital stay and outpatient data guide, 2025','https://www.chfs.ky.gov/agencies/dph/Documents/datarg2025HFSD.pdf'],['SB 340 (2026), all-payer claims database','https://apps.legislature.ky.gov/record/26RS/SB340.html'],['HB 676 (2026), study of a statewide health data utility','https://apps.legislature.ky.gov/record/26RS/hb676.html']];
+let sel=6,future=false,stream=null;
+const paths=window.KY.map((c,i)=>`<path data-i="${i}" d="${c.d}"><title>${c.n} County</title></path>`).join(''),line=`<path class="o" d="${window.KY_LINE}"/>`,tot=c=>c.k.reduce((a,b)=>a+b,0);
+$('map').innerHTML=paths+line+window.KY.map(c=>tot(c)?`<circle cx="${c.c[0]}" cy="${c.c[1]}" r="${(1.3+Math.sqrt(tot(c))*.27).toFixed(1)}"/>`:'').join('');
+$('src').innerHTML=SRC.map(s=>`<li><button type="button" id="s-${s[0]}" data-s="${s[0]}">${s[1]}</button></li>`).join('');
+$('use').innerHTML=USE.map((u,i)=>`<li><button type="button" id="u-${i}" data-u="${i}"><span>${u.q}</span><span class="st"></span></button></li>`).join('');
+$('tb').innerHTML=TB.map(r=>'<tr>'+r.map((x,i)=>`<td data-l="${['','What’s in it','What you can do','Where it stops'][i]}">${x}</td>`).join('')+'</tr>').join('');
+$('fs').innerHTML=FS.map(f=>`<li><a href="${f[1]}">${f[0]}</a></li>`).join('');
+const status=u=>future&&u.s!=='yes'?'new':u.s;
+function show(){
+ const u=USE[sel];
+ $('now').setAttribute('aria-pressed',!future);$('next').setAttribute('aria-pressed',future);
+ $('mode').textContent=future?'Proposal. Dashed lines are not built yet.':'What the public rules allow today. Lines that stop short have no public path to a statewide answer yet.';
+ SRC.forEach(s=>$('s-'+s[0]).className=u.d.includes(s[0])?'':'off');
+ USE.forEach((x,i)=>{const b=$('u-'+i),t=b.lastChild;b.setAttribute('aria-pressed',i===sel);t.textContent=status(x)==='new'?'Proposed':ST[x.s];t.className='st '+x.s});
+ const s=status(u);
+ $('ans').innerHTML=`<div><h2>${u.q}</h2><span class="ver ${s==='new'?'ask':s}">${s==='new'?'Proposed, not built yet':VER[s]}</span></div>`+
+ (future?`<div><h3>What a connected Kentucky could do</h3><p>${u.c}</p></div><div><h3>What’s in the way now</h3><p>${u.b}</p></div>`:`<div><h3>What Kentucky has now</h3><p>${u.a}</p></div><div><h3>Where it stops</h3><p>${u.b}</p></div>`);
+ place();geo();
+}
+function place(){const a=$('ans');if(innerWidth<=900)$('u-'+sel).parentNode.append(a);else $('flow').after(a)}
+$('use').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.u;show()}};
+$('src').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.s,l=USE.map((u,i)=>i).filter(i=>USE[i].d.includes(k));sel=l[(l.indexOf(sel)+1)%l.length];show()};
+$('now').onclick=()=>{future=false;show()};$('next').onclick=()=>{future=true;show()};
+/* the moving picture: counties to the exchange, then streams to questions */
+const cv=$('cv'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)');let inn=[],out=[],W=0,H=0;
+const bez=(p,t)=>{const m=1-t;return[m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6],m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]]};
+function geo(){
+ const f=$('flow').getBoundingClientRect(),r=devicePixelRatio||1;W=f.width;H=f.height;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+ const box=e=>{const b=e.getBoundingClientRect();return{x:b.left-f.left,y:b.top-f.top,w:b.width,h:b.height}},wide=innerWidth>900,m=box($('map')),k=box($('s-khie'));
+ inn=window.KY.filter(tot).map((c,i)=>{const x=m.x+c.c[0]/1000*m.w,y=m.y+c.c[1]/440*m.h;
+  const p=wide?[x,y,x+(k.x-x)*.55,y,k.x-60,k.y+k.h/2,k.x,k.y+k.h/2]:[x,y,x,y+(k.y-y)*.6,k.x+k.w/2,k.y-50,k.x+k.w/2,k.y];
+  return{p,n:Math.max(1,Math.round(Math.sqrt(tot(c))/4)),o:(i*.618)%1}});
+ out=[];if(wide)USE.forEach((u,i)=>{const b=box($('u-'+i));u.d.forEach((d,j)=>{const s=box($('s-'+d)),x=s.x+s.w,y=s.y+s.h/2,e=b.y+b.h/2,q=(b.x-x)*.5;out.push({p:[x,y,x+q,y,b.x-q,e,b.x,e],s:status(u),on:i===sel,o:(j*.37+i*.21)%1})})});
+ if(still.matches)draw(0);
+}
+function curve(p,to){g.beginPath();g.moveTo(p[0],p[1]);if(to===1)g.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]);else for(let t=.05;t<=to+.001;t+=.05){const a=bez(p,t);g.lineTo(a[0],a[1])}g.stroke()}
+const dot=(a,r)=>{g.beginPath();g.arc(a[0],a[1],r,0,7);g.fill()};
+function draw(ms){
+ const t=ms/1000;g.clearRect(0,0,W,H);
+ const lit=USE[sel].d.includes('khie');
+ g.lineWidth=.8;g.strokeStyle=lit?'rgba(55,123,255,.34)':'rgba(55,123,255,.13)';inn.forEach(l=>curve(l.p,1));
+ g.fillStyle=lit?'#cfe0ff':'rgba(145,186,255,.35)';if(!still.matches)inn.forEach(l=>{for(let i=0;i<l.n;i++)dot(bez(l.p,(t*.16+l.o+i/l.n)%1),1.25)});
+ [false,true].forEach(on=>out.filter(l=>l.on===on).forEach(l=>{
+  const end=l.s==='no'?.6:1;g.lineWidth=on?2.2:1;g.setLineDash(l.s==='ask'||l.s==='new'?[6,5]:[]);
+  g.strokeStyle=on?(l.s==='no'?'#91BAFF':'#fff'):'rgba(90,112,160,.28)';curve(l.p,end);g.setLineDash([]);
+  if(l.s==='no'){const a=bez(l.p,end);g.strokeStyle=on?'#fff':'rgba(120,140,185,.5)';g.lineWidth=on?4:1.5;const h=on?9:4;g.beginPath();g.moveTo(a[0],a[1]-h);g.lineTo(a[0],a[1]+h);g.stroke()}
+  if(on&&!still.matches){g.fillStyle='#fff';for(let i=0;i<3;i++)dot(bez(l.p,((t*.3+l.o+i/3)%1)*end),2.6)}}));
+}
+let seen=true;const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe($('flow'));
+const ro=new ResizeObserver(()=>{place();geo()});ro.observe($('flow'));
+if(!still.matches){const loop=ms=>{if(seen)draw(ms);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+/* county map */
+let kind=-1,cty=window.KY.findIndex(c=>c.n==='Pike');
+$('cmap').innerHTML=paths+line;const cp=[...$('cmap').querySelectorAll('[data-i]')];
+$('cty').innerHTML=window.KY.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+const mix=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')',R=[[14,24,52],[24,87,229],[145,186,255]],ramp=t=>t<.6?mix(R[0],R[1],t/.6):mix(R[1],R[2],(t-.6)/.4);
+function cm(){
+ const v=c=>kind<0?tot(c):c.k[kind],mx=Math.max(...window.KY.map(v));$('kmax').textContent=mx.toLocaleString('en-US')+' entries, log scale';
+ cp.forEach((p,i)=>{const n=v(window.KY[i]);p.style.fill=n?ramp(.12+.88*Math.log(n)/Math.log(mx)):'#1a1a1a';p.setAttribute('class',i===cty?'sel':'')});
+ $('cmap').insertBefore(cp[cty],$('cmap').querySelector('.o'));$('cty').value=cty;
+ const c=window.KY[cty];$('rd').innerHTML=`<p class="big">${tot(c).toLocaleString('en-US')}</p><p style="margin:4px 0 14px">entries listed in ${c.n} County</p><dl>`+['Clinics and other providers','Mental health providers','Hospital entries','Other','Pharmacies','Labelled COVID'].map((l,i)=>`<dt>${l}</dt><dd>${c.k[i].toLocaleString('en-US')}</dd>`).join('')+'</dl>';
+}
+$('cmap').onclick=e=>{const p=e.target.closest('[data-i]');if(p){cty=+p.dataset.i;cm()}};
+$('kind').onchange=e=>{kind=+e.target.value;cm()};$('cty').onchange=e=>{cty=+e.target.value;cm()};
+cm();show();if(document.fonts)document.fonts.ready.then(geo);
+}
+</script>
+<script>(function(){function s(){try{parent.postMessage({streamsHeight:document.documentElement.scrollHeight},"*")}catch(e){}}addEventListener("load",s);addEventListener("resize",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);document.addEventListener("click",function(){setTimeout(s,60)})})();</script>
+</body>
+</html>

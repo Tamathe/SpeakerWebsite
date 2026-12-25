@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tama Thé: Build it with us</title>
+<meta name="claude:search" content="Preview of a personal site for a physician's plan to connect Kentucky's health data and put one shared AI on top for every hospital and practice. Visitors find their county on an interactive map of all 120 Kentucky counties, read public health estimates for it, and fill in a short form to join by field and county. Dark page with cobalt blue map and large white type.">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="preview" role="note">
+  <p><b>Private preview.</b> County health numbers are real. People counts are sample data. Nothing you type leaves this browser.</p>
+  <label class="switch"><input type="checkbox" id="sample-toggle" checked> <span>Show sample people</span></label>
+</div>
+
+<header class="top">
+  <a class="mark" href="#main">Tama Thé<span>, MD</span></a>
+  <nav aria-label="Sections">
+    <a href="#county">Your county</a>
+    <a href="#compare">Compare</a>
+    <a href="#streams">Data streams</a>
+    <a href="#plan">The plan</a>
+    <a href="#fields">Every field</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+  </nav>
+  <a class="btn btn-small" href="#join">Build it with us</a>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <p class="label">Kentucky · 120 counties · one shared AI</p>
+  <h1>What if the future of medicine starts in rural Kentucky?</h1>
+  <p class="lede">I want to connect all of Kentucky’s health data and put one AI on top that every hospital and practice can use.</p>
+  <div class="hero-actions">
+    <div class="finder">
+      <label for="county-search">Find your county</label>
+      <div class="finder-box">
+        <input id="county-search" type="text" autocomplete="off" spellcheck="false" placeholder="Type a county, such as Pike" role="combobox" aria-expanded="false" aria-controls="county-options" aria-autocomplete="list">
+        <ul id="county-options" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <a class="btn" href="#join">Build it with us</a>
+  </div>
+</section>
+
+<section id="county" class="mapwrap" aria-label="Kentucky health dashboard">
+  <h2 class="dash-title">The Kentucky health dashboard <span id="dash-counts">120 counties</span></h2>
+  <div class="mapbar">
+    <div class="seg" role="group" aria-label="What the map shows">
+      <button type="button" id="mode-people" aria-pressed="true">People building it</button>
+      <button type="button" id="mode-data" aria-pressed="false">Health numbers</button>
+      <button type="button" id="mode-fac" aria-pressed="false">Care sites and specialists</button>
+    </div>
+    <div class="measure" id="measure-wrap" hidden>
+      <label for="measure">Measure</label>
+      <select id="measure"></select>
+    </div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+  </div>
+
+  <div class="stage">
+    <div class="map" id="map-holder">
+      <svg id="map" viewBox="0 0 1000 440" role="group" aria-label="Kentucky, 120 counties. Use the search box above to choose a county by name."></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+
+  <ul class="key">
+    <li><i class="k k-real"></i><b>Real numbers.</b> Solid color. Public estimates with a source and a year.</li>
+    <li><i class="k k-people"></i><b>People.</b> White dots. Counties where someone has joined.</li>
+    <li><i class="k k-prop"></i><b>Proposal.</b> Dashed outline. Not built yet.</li>
+  </ul>
+</section>
+
+<section id="compare" class="band compare">
+  <p class="label">Compare</p>
+  <h2>Put any two counties side by side.</h2>
+  <div class="cmp-pick">
+    <div><label for="cmp-a">First county</label><select id="cmp-a"></select></div>
+    <div><label for="cmp-b">Second county</label><select id="cmp-b"></select></div>
+    <div><label for="cmp-g">Numbers</label><select id="cmp-g"></select></div>
+  </div>
+  <div class="cmp-scroll"><table id="cmp-table"></table></div>
+  <p class="hint" id="cmp-note"></p>
+</section>
+
+<section id="finance" class="band finance">
+  <p class="label">How Kentucky’s hospitals are financed</p>
+  <h2 id="fin-head">Patient care alone does not pay for Kentucky’s hospitals.</h2>
+  <div class="fin-tiles" id="fin-tiles"></div>
+  <figure class="fin-fig">
+    <svg id="fin-chart" viewBox="0 0 1000 360" role="img" aria-labelledby="fin-cap"></svg>
+    <figcaption id="fin-cap"></figcaption>
+  </figure>
+  <p class="hint">Real numbers. Medicare hospital cost reports, latest fiscal year filed, 2024 or 2025, as filed and not audited. Hospitals are not named. Margins are rounded to whole percents.</p>
+
+  <div class="ba" id="before-after">
+    <p class="label">Before and after the 2025 federal budget law</p>
+    <h3>These numbers are the “before.” The “after” has not been filed yet.</h3>
+    <p class="ba-lede">The law signed on July 4, 2025 changes how Medicaid pays hospitals. Its largest hospital changes start in 2027 and 2028. The cost reports above cover 2024 and 2025, so they are the baseline. We will redraw this chart as each new year of reports is filed.</p>
+    <ol class="ba-line">
+      <li class="ba-real"><b>2024–2025</b><span>Baseline. The reports on this page.</span></li>
+      <li class="ba-law"><b>Jan 1, 2027</b><span>Work and reporting rules begin for adults in the Medicaid expansion. Eligibility is checked every six months.</span></li>
+      <li class="ba-law"><b>Jan 1, 2028</b><span>Extra Medicaid payments to hospitals, called state directed payments, start to fall by 10 percentage points a year.</span></li>
+      <li class="ba-law"><b>2028–2032</b><span>The cap on the hospital tax that helps fund Kentucky’s Medicaid share steps down from 6% to 3.5%.</span></li>
+      <li class="ba-wait"><b>2029 onward</b><span>The first hospital reports covering these changes are filed. This is where the “after” gets measured.</span></li>
+    </ol>
+    <p class="ba-stake"><b>The payments that step down from 2028.</b> For 2026, federal officials approved up to <b>$2.84 billion</b> in state directed payments to Kentucky hospitals outside the university systems, and up to <b>$2.36 billion</b> more to the state university teaching hospitals and their clinicians. These are ceilings for the year, not amounts paid. <span class="yr">CMS approval letters, Kentucky Department for Medicaid Services, 2026</span></p>
+    <div class="ba-est">
+      <p><b>Other people’s estimates, not our numbers.</b> The Kentucky Hospital Association has said the change to state directed payments would cost Kentucky hospitals about $1 billion a year. <span class="yr">Kentucky Health News, July 29, 2025</span></p>
+      <p>For scale: Kentucky’s hospitals together kept $2.8 billion at the end of their latest year, and lost $251 million on patient care alone.</p>
+    </div>
+    <ul class="key">
+      <li><i class="k k-real"></i><b>Solid.</b> Filed reports.</li>
+      <li><i class="k k-law"></i><b>Outlined.</b> Dates written in the law.</li>
+      <li><i class="k k-prop"></i><b>Dashed.</b> Not measured yet, or someone else’s estimate.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="streams" class="band streams">
+  <p class="label">The data streams</p>
+  <p class="hint">Draft. What the state exchange allows is drawn from public policies and still needs the exchange’s confirmation.</p>
+  <iframe id="streams-frame" src="streams.html" title="Kentucky health data streams: what each one can and can’t be used for" loading="lazy"></iframe>
+</section>
+
+<section id="plan" class="band">
+  <p class="label">The plan</p>
+  <h2>AI will transform medicine. Kentucky can make sure it reaches everybody.</h2>
+  <ol class="steps">
+    <li>
+      <h3>AI can now read an entire state’s health data and find disease early.</h3>
+      <p>Kentucky has the highest cancer death rate in the country. <a class="src" href="https://usafacts.org/articles/which-states-have-the-highest-cancer-rates/">USAFacts, 2023 data</a></p>
+      <p>If our rate matched the nation’s, about 2,100 fewer Kentuckians would die of cancer every year. <span class="src">Our calculation from NCI rates, 2020–2024</span></p>
+    </li>
+    <li>
+      <h3>The biggest health systems will have that power first.</h3>
+      <div class="gap" role="img" aria-label="In 2024, 81 percent of urban hospitals used predictive AI, against 56 percent of rural hospitals.">
+        <div><span class="bar" style="--w:81%"></span><b>81%</b> of urban hospitals used predictive AI</div>
+        <div><span class="bar" style="--w:56%"></span><b>56%</b> of rural hospitals</div>
+      </div>
+      <p><a class="src" href="https://www.healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024">Federal health IT data brief, 2024, national figures</a></p>
+    </li>
+    <li>
+      <h3>Kentucky can build it once, for everybody.</h3>
+      <p>Every acute care hospital in the state already connects to the Kentucky Health Information Exchange, along with more than 6,600 outpatient sites. The connections exist. The shared intelligence on top is what’s missing. <a class="src" href="https://khie.ky.gov/About/Pages/default.aspx">Kentucky Health Information Exchange</a></p>
+    </li>
+  </ol>
+
+  <div class="proposal">
+    <p class="tag-prop">Proposal · not built yet</p>
+    <h3>One intelligence layer for the entire state.</h3>
+    <ul class="layer">
+      <li><b>Connect.</b> Bring together records, imaging reports, lab results and claims from every health system.</li>
+      <li><b>Find.</b> Search all of it, continuously, for disease we can catch early and care that never happened.</li>
+      <li><b>Test.</b> Prove every model on Kentucky data before anybody relies on it.</li>
+      <li><b>Act.</b> Send the findings to the clinicians responsible, with the staff to follow through. I call this logistical precision medicine: the right care to the right patient, across a whole state.</li>
+    </ul>
+    <p class="big">We build it once. Every practice in Kentucky uses it.</p>
+    <h3 class="sub">Connect the data once, and we can go after every disease that leaves a signal in it.</h3>
+    <ul class="apps">
+      <li><b>Cancer.</b> Read every radiology report in the state and find every recommended scan that never happened.</li>
+      <li><b>Blindness.</b> Put AI screening for diabetic eye disease in primary care across all 120 counties.</li>
+      <li><b>Hepatitis C.</b> We already have the cure. Track treatment statewide and get everybody to the end of it.</li>
+      <li><b>Heart failure.</b> See who is getting sicker across the whole state, early enough to keep them out of the hospital.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="fields" class="band">
+  <p class="label">Every field, one direction</p>
+  <h2>People will change medicine. AI is what they’ll use to do it.</h2>
+  <p class="lede narrow">One goal: every hospital and practice in all 120 counties using the same shared AI. Every field has a part of this that nobody else can do. Pick yours.</p>
+  <div class="converge">
+    <ul id="field-list"></ul>
+    <div class="fan" aria-hidden="true">
+      <svg id="fan" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <p>120 counties.<br>One shared AI.</p>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="band join">
+  <p class="label">Build it with us</p>
+  <h2>Come build it with us.</h2>
+  <p class="lede narrow">Four answers. It’s free, and nobody shares patient information.</p>
+
+  <form id="join-form" novalidate>
+    <fieldset>
+      <legend><span class="num">1</span> What do you do?</legend>
+      <div class="chips" id="field-chips"></div>
+      <p class="why" id="why" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">2</span> <label for="j-county">Where in Kentucky are you?</label></legend>
+      <select id="j-county" name="county" required>
+        <option value="">Choose a county</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">3</span> <label for="j-answer">What could your field do if all of Kentucky’s health data worked together?</label></legend>
+      <textarea id="j-answer" name="answer" rows="3" maxlength="400" placeholder="One or two sentences. You can skip this."></textarea>
+      <p class="hint">We read every answer before it appears on the site. Never include health information about anyone.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="num">4</span> How are you joining?</legend>
+      <div class="ways" id="j-ways">
+        <label class="way"><input type="radio" name="way" value="me" checked><span><b>As myself.</b> I’ll do the first job for my field.</span></label>
+        <label class="way"><input type="radio" name="way" value="state"><span><b>With a statewide organization.</b> It invites its members in every county and names one person to work with.</span></label>
+        <label class="way"><input type="radio" name="way" value="site"><span><b>With a hospital, clinic or practice.</b> It gets ready to go next after Pikeville, names one person and says what it would need.</span></label>
+      </div>
+      <div class="orgbox" id="j-orgbox" hidden>
+        <div class="row">
+          <div id="j-orgtype-wrap"><label for="j-orgtype">What kind?</label><select id="j-orgtype"><option value="hospital">A hospital</option><option value="clinic">A clinic or health center</option><option value="practice">A practice</option></select></div>
+          <div><label for="j-orgrole">Your part</label><select id="j-orgrole"><option value="decide">I can speak for it</option><option value="intro">I can introduce you to who can</option></select></div>
+        </div>
+        <p class="hint">Don’t name it here. We’ll ask you directly.</p>
+      </div>
+      <p class="hint">None of these is a contract or a promise of money. Individuals join as themselves. An organization is listed only when someone who can speak for it says yes.</p>
+    </fieldset>
+
+    <fieldset class="who">
+      <legend class="quiet">So we can reach you</legend>
+      <div class="row">
+        <div><label for="j-name">Name</label><input id="j-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="j-email">Email</label><input id="j-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="j-site">Leave this empty</label><input id="j-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="j-contact" required> <span>Email me about this work, including the first gathering.</span></label>
+      <label class="check"><input type="checkbox" id="j-listed"> <span>List my name on the site. Leave this off to stay private.</span></label>
+    </fieldset>
+
+    <p class="error" id="join-error" role="alert" hidden></p>
+    <button class="btn btn-big" type="submit">Build it with us</button>
+    <p class="hint">Preview: your answers stay in this browser. Your email is not saved anywhere.</p>
+  </form>
+
+  <div id="joined" class="joined" hidden tabindex="-1"></div>
+</section>
+
+<section id="work" class="band">
+  <p class="label">The work underway</p>
+  <h2>Two kinds of work sit under the plan.</h2>
+  <div class="work">
+    <div>
+      <h3 class="group">Connect the data</h3>
+      <article id="rural">
+        <p class="status">Pikeville · In development</p>
+        <h4>The first piece of a statewide system.</h4>
+        <p>Dr. Ana Bastos de Carvalho and I are working with Pikeville Medical Center to put diabetic eye screening in primary care. We’re building software that tracks referrals across different medical record systems. The same software could support cancer screening, and then every other kind of care that depends on two health systems sharing information.</p>
+      </article>
+      <article id="ahead">
+        <p class="status">KY-AHEAD · Research prototype</p>
+        <h4>Cancer screening for an entire state.</h4>
+        <p>KY-AHEAD is a research project on how AI could help Kentucky Medicaid members complete breast, colorectal and lung cancer screening. The goal is to identify everybody who is due, reach all of them and record what happened. Clinicians make every medical decision.</p>
+      </article>
+    </div>
+    <div>
+      <h3 class="group">Give everybody the tools</h3>
+      <article id="tek100">
+        <p class="status">TEK 100 · University of Kentucky · Teaching</p>
+        <h4>AI literacy for every major.</h4>
+        <p>Dr. Katherine Thompson and I created UK’s introductory AI course for students in any major. Students learn how AI works, test where it fails and use it to take on problems in their own fields. We’ve also adapted the course for faculty and staff.</p>
+      </article>
+      <article id="sandbox">
+        <p class="status">The Sandbox · In development</p>
+        <h4>Build a tool once. Let the whole university use it.</h4>
+        <p>The Sandbox will let students and faculty share the AI tools they make and adapt them for any course or discipline. The person teaching the class will be able to change the tool without hiring a developer.</p>
+      </article>
+      <article id="incubator">
+        <p class="status">AI Incubator at UK · Community</p>
+        <h4>Where the University of Kentucky builds with AI.</h4>
+        <p>Students, faculty and staff from across the university show what they’re building every Friday during the semester. The schedule and projects are at <a href="https://ukyincubator.com/">ukyincubator.com</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="band about">
+  <img src="tama.jpg" alt="Tama Thé" width="480" height="480" loading="lazy">
+  <div>
+    <p class="label">About</p>
+    <h2>Tama Thé, MD</h2>
+    <p>I’m a pediatric emergency physician at the University of Kentucky. I founded the AI Incubator at UK and co-created TEK 100, our university-wide AI literacy course. I’m working on the shared infrastructure that could carry Kentucky through the next 30 years of medicine.</p>
+    <p><a class="btn" href="#join">Build it with us</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <h2>Sources</h2>
+  <ul>
+    <li>County health estimates: <a href="https://www.cdc.gov/places/">CDC PLACES</a>, county data, 2024 release. Model-based estimates from the 2022 Behavioral Risk Factor Surveillance System. Crude prevalence among adults.</li>
+    <li>Cancer deaths (2020–2024) and new cases (2019–2023): <a href="https://statecancerprofiles.cancer.gov/">NCI and CDC State Cancer Profiles</a>. Age-adjusted rates. Counties with too few cases are not reported.</li>
+    <li>Heart disease and stroke deaths: <a href="https://data.cdc.gov/">CDC</a>, 2022–2024, adults 35 and older. Age-adjusted, smoothed three-year rates.</li>
+    <li>Life expectancy, overdose deaths, preventable hospital stays, physicians, mental health providers, poverty, income, age, rural population and broadband: <a href="https://www.countyhealthrankings.org/">County Health Rankings</a>, 2025 release. The year of each underlying dataset is shown beside the number.</li>
+    <li>Eye exams among people on Medicare with diabetes: <a href="https://www.cdc.gov/vision-health-data/">CDC Vision and Eye Health Surveillance System</a>, Medicare claims, 2021. An exam by any type of provider.</li>
+    <li>Late-stage cancers: share of new cases found at a regional or distant stage, <a href="https://statecancerprofiles.cancer.gov/">State Cancer Profiles</a>, 2019–2023.</li>
+    <li>Medicare use and spending: <a href="https://data.cms.gov/">Medicare Geographic Variation</a> public use file, 2024. Emergency visits, readmissions and spending cover Original Medicare only.</li>
+    <li>Diabetic eye disease and vision loss: CDC Vision and Eye Health Surveillance System, Medicare claims, 2022.</li>
+    <li>Trends: cancer death trends are the five-year average yearly change from State Cancer Profiles. Heart disease compares 2022–2024 with 2018–2020. Medicare compares 2024 with 2019.</li>
+    <li>Models: cancers found late above the national rate apply the same method to late-stage lung, colorectal and breast cancer, 2019–2023. Distance is a straight line from the geographic center of each county to the nearest Kentucky acute care or critical access hospital.</li>
+    <li>Models: cancer deaths above the national rate are each county’s average yearly cancer deaths, times one minus the U.S. rate divided by the county rate. The need and capacity scores average each county’s rank on six public measures. These are our calculations and they are drafts.</li>
+    <li>Opioid prescribing: <a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-opioid-prescribing-rates/medicare-part-d-opioid-prescribing-rates-by-geography">Medicare Part D Opioid Prescribing Rates by Geography</a>, 2024. Opioid claims as a share of all Part D claims, by the prescriber’s county.</li>
+    <li>Provisional overdose deaths: <a href="https://data.cdc.gov/NCHS/VSRR-Provisional-County-Level-Drug-Overdose-Death-C/gb4e-yj24">CDC provisional county-level drug overdose death counts</a>, 12 months ending March 2026, released October 2026. Counts from 1 to 9 are hidden, so most small counties are not reported. Provisional counts rise as records are completed.</li>
+    <li>Emergency visits this week: <a href="https://data.cdc.gov/Public-Health-Surveillance/NSSP-Emergency-Department-Visit-Trajectories-by-St/rdmq-nq56">CDC National Syndromic Surveillance Program</a>, week ending December 19, 2026. Share of emergency department visits with each diagnosis. CDC reports these by hospital service area, so neighboring counties can share one number. This is a snapshot and does not update by itself yet.</li>
+    <li>Air pollution, housing, injury, crash and firearm deaths, deaths before age 20, HIV, chlamydia and high school completion: County Health Rankings, 2025 release. The year of the underlying data is shown with each number.</li>
+    <li>Radon: <a href="https://www.epa.gov/radon/epa-map-radon-zones">EPA Map of Radon Zones</a>. Zone 1 counties have the highest predicted average indoor radon. The map dates from 1993 and predicts potential. It does not measure any home.</li>
+    <li>Mammography centers: <a href="https://www.fda.gov/radiation-emitting-products/consumer-information-mqsa/search-certified-facility">FDA list of certified mammography facilities</a>, file dated December 21, 2026. About one in five is placed in its ZIP code, not at its exact address.</li>
+    <li>Chronic conditions on Medicare: <a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population">Medicare Mapping Disparities tool</a>, 2023. Share of people in traditional Medicare with each condition in their claims. Whole percentages. People in Medicare Advantage plans are not counted.</li>
+    <li>Specialists: <a href="https://data.cms.gov/provider-data/dataset/mj5m-pzi6">Medicare Doctors and Clinicians national file</a>, December 4, 2026. Clinicians who bill Medicare, by primary specialty and practice address. A clinician who practices in two counties is counted in both. Radiologists often read scans far from the address listed. Children’s specialists are undercounted.</li>
+    <li>Miles to the nearest specialist: our calculation. A straight line from the geographic center of each county to the nearest Kentucky practice address. Practices across the state line are not counted. About one address in seven is placed in its ZIP code, not at its exact location.</li>
+    <li>Hospital finances: <a href="https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report">Medicare Hospital Provider Cost Reports</a>, latest full fiscal year filed, 2024 or 2025. Total margin is net income divided by patient revenue plus other income. Patient care alone is income from patient services divided by patient revenue. Reports are as filed and not audited. Shown as statewide counts only. Hospitals are not named.</li>
+    <li>Dialysis units (October 2026), nursing homes (November 2026) and opioid treatment programs enrolled in Medicare (December 2026): Medicare provider files.</li>
+    <li>Medicaid members: Kentucky Department for Medicaid Services, monthly membership counts by county, August 2026, divided by the 2022 population.</li>
+    <li>Hepatitis C: <a href="https://chfs.ky.gov/agencies/dph/dehp/idb/Pages/vhp.aspx">Kentucky Department for Public Health</a>, testing by county, 2021. Counts lab tests that detected the virus, not people, divided by the 2022 population.</li>
+    <li>Hospitals: Medicare Hospital General Information, 2026. Acute care, critical access and rural emergency hospitals. Psychiatric, veterans and military hospitals are not shown.</li>
+    <li>Community health center sites and rural health clinics: Medicare enrollment files, September 29, 2026. Placed with the Census Bureau geocoder. About one in seven is placed in its town, not at its exact address.</li>
+    <li>What’s connected: the <a href="https://khie.ky.gov/Participants/Pages/default.aspx">Kentucky Health Information Exchange participant list</a>, collected December 2026. Counts are list entries by county. Entries labelled COVID are left out.</li>
+    <li>Primary care shortage areas: <a href="https://data.hrsa.gov/">HRSA</a>, designated areas as of December 2026.</li>
+    <li>County population: U.S. Census Bureau 2022 estimates, as published in the same CDC PLACES release.</li>
+    <li>County boundaries: U.S. Census Bureau cartographic boundary files.</li>
+    <li>Hospitals using predictive AI: <a href="https://www.healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024">federal health IT data brief</a>, 2024. National figures.</li>
+    <li>Hospitals and outpatient sites connected: <a href="https://khie.ky.gov/About/Pages/default.aspx">Kentucky Health Information Exchange</a>.</li>
+    <li>Cancer death rate: <a href="https://usafacts.org/articles/which-states-have-the-highest-cancer-rates/">USAFacts</a>, 2023 data.</li>
+  </ul>
+  <p class="fine">Nothing described as a proposal runs statewide today.</p>
+</footer>
+
+<script src="counties.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
