@@ -69,6 +69,12 @@ export default {
       return Response.redirect(new URL(redirectTarget, siteOrigin), 301);
     }
 
+    // The Kentucky dashboard is a self-contained static site with its own
+    // titles and metadata. Serve it as stored.
+    if (pathname === "/kentucky" || pathname.startsWith("/kentucky/")) {
+      return env.ASSETS.fetch(request);
+    }
+
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") ?? "";
 
