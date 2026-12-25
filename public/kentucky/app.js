@@ -172,7 +172,8 @@
     get: function () { try { return JSON.parse(localStorage.getItem('kyb-join-v1')); } catch (e) { return null; } },
     set: function (v) { try { v ? localStorage.setItem('kyb-join-v1', JSON.stringify(v)) : localStorage.removeItem('kyb-join-v1'); } catch (e) {} }
   };
-  var state = { mode: 'people', measure: 'dia', sel: null, sample: true, me: store.get() };
+  var PUBLIC = document.documentElement.hasAttribute('data-public');
+  var state = { mode: PUBLIC ? 'data' : 'people', measure: 'dia', sel: null, sample: !PUBLIC, me: PUBLIC ? null : store.get() };
 
   function people(f) { // counts by field for one county
     var by = state.sample ? SAMPLE[f].slice() : FIELDS.map(function () { return 0; });
@@ -234,7 +235,7 @@
     var t = totals();
     $('tally').innerHTML = t.n
       ? '<b>' + fmt(t.n) + '</b> ' + (t.n === 1 ? 'person' : 'people') + ' · <b>' + t.counties + '</b> of 120 counties · <b>' + t.fields + '</b> of 11 fields' + sampleTag()
-      : 'Nobody has joined yet. <a href="#join">Be the first.</a>';
+      : PUBLIC ? '' : 'Nobody has joined yet. <a href="#join">Be the first.</a>';
     $('legend').innerHTML = state.mode === 'data'
       ? '<span class="lg-label">' + esc(m.label) + '</span><span class="lg-bar"><i>' + val(m.min, m.u) + '</i><span></span><i>' + val(m.max, m.u) + '</i></span><span class="lg-src">' + m.src + (m.n < 120 ? ' · grey = not reported' : '') + '</span>'
       : state.mode === 'fac' ? '<span class="lg-label">Switch layers on and off.</span>' + Object.keys(FTYPE).map(function (t) { return '<button type="button" class="lg-f" data-layer="' + t + '" aria-pressed="' + !!layers[t] + '"><i class="fk fk-' + t + '"></i>' + FAC.filter(function (x) { return x[0] === t; }).length + ' ' + FTYPE[t].toLowerCase() + '</button>'; }).join('') +
@@ -321,15 +322,15 @@
       h = '<p class="label">Your county</p><h3>' + esc(c.n) + ' County</h3>' +
         '<p class="pop">' + fmt(c.pop) + ' people <span class="yr">Census Bureau, 2022</span></p>' +
         '<div class="block real"><p class="tag-real">Real numbers · ' + nReal + ' public measures</p><p class="note rk">Rank 1 is the highest county. The tick on each line marks the middle county.</p>' + groups + '</div>' + modelBlock + actBlock(c) + finBlock(c) + connBlock(c) +
-        '<div class="block ppl"><p class="tag-ppl">People building it here' + sampleTag() + '</p>' +
+        (PUBLIC ? '' : '<div class="block ppl"><p class="tag-ppl">People building it here' + sampleTag() + '</p>' +
         (n ? '<p class="count"><b>' + fmt(n) + '</b> ' + (n === 1 ? 'person' : 'people') + ' from ' + nf + (nf === 1 ? ' field' : ' fields') + '</p><p class="note">' + top.map(function (x) { return x[0] + ' ' + esc(x[1].toLowerCase()); }).join(' · ') + '</p>'
-           : '<p class="count">Nobody from ' + esc(c.n) + ' County yet.</p><p class="note">Be the first.</p>') + '</div>' +
+           : '<p class="count">Nobody from ' + esc(c.n) + ' County yet.</p><p class="note">Be the first.</p>') + '</div>') +
         '<div class="block prop"><p class="tag-prop">Proposal · none of this runs in ' + esc(c.n) + ' County today</p><ul>' +
         '<li>About <b>' + about(c.p18 * c.v.dia / 100) + '</b> adults here have diabetes' + (c.v.eye != null ? ', and <b>' + (c.eyeN != null ? fmt(c.eyeN) + '</b> people on Medicare with diabetes' : Math.round(100 - c.v.eye) + '%</b> of those on Medicare') + ' went without an eye exam in 2021' : '') + '. Put AI screening for diabetic eye disease in every primary care office that serves them.</li>' +
         '<li>About <b>' + Math.round(100 - c.v.col) + '%</b> of adults 45 to 75 here are not up to date on colorectal cancer screening. Find everyone who is due and track every referral until the screening is done.</li>' +
         '<li>Read every radiology report from every hospital that serves this county, and find every recommended follow-up scan that never happened.</li></ul>' +
         '<p class="note">The diabetes count is calculated from the CDC estimate and the adult population.</p></div>' +
-        '<button class="btn btn-wide" type="button" id="join-here">Build it with us from ' + esc(c.n) + ' County</button>' +
+        (PUBLIC ? '' : '<button class="btn btn-wide" type="button" id="join-here">Build it with us from ' + esc(c.n) + ' County</button>') +
         '<button class="link" type="button" id="clear-sel">Back to all of Kentucky</button>';
     }
     $('panel').innerHTML = h;
@@ -487,6 +488,13 @@
   })();
 
   addEventListener('message', function (e) { var f = $('streams-frame'); if (f && e.source === f.contentWindow && e.data && e.data.streamsHeight) f.style.height = Math.ceil(e.data.streamsHeight) + 'px'; });
+  if (PUBLIC) {
+    $('sample-toggle').checked = false; $('mode-people').hidden = true; $('measure-wrap').hidden = false;
+    $('mode-data').setAttribute('aria-pressed', 'true'); $('mode-people').setAttribute('aria-pressed', 'false');
+    var jf = $('join-form'); jf.querySelectorAll('.who, button[type=submit], button[type=submit] + .hint').forEach(function (e) { e.hidden = true; });
+    jf.insertAdjacentHTML('beforeend', '<p class="notopen"><b>Sign-ups are not open yet.</b> Pick what you do above to see your field’s part in this.</p>');
+    jf.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  }
   paint(); panel(); joined();
 })();
 
